@@ -27,7 +27,10 @@ export function getTitleBarHeight() {
     }
   }
 
-  return 28
+  const fontSize = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue('--font-size')
+  )
+  return Math.max(28, fontSize + 16)
 }
 
 interface ITitleBarProps {

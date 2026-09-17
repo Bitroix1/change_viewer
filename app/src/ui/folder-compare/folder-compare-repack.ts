@@ -35,7 +35,7 @@ export function repackFile(fileContainer: Element): void {
   const clipWrapper = fileContainer.querySelector('.diff-clip-wrapper') as HTMLElement
   if (!inner) return
 
-  let rowHeight = 20 // fallback
+  let rowHeight = getDiffRowHeight()
   const outerWrappers = Array.from(inner.children) as HTMLElement[]
 
   // ── Pass 1: restore any previously-saved pristine positions ──────────────
@@ -281,9 +281,9 @@ export function shrinkWrappersToFit(): void {
         top = parseInt(row.style.top || '0', 10)
       }
 
-      // Use a 20px fallback for rows that haven't been measured yet
       const rawH = parseInt(row.style.height || '0', 10)
-      const h = (top >= 0 && rawH <= 0) ? 20 : rawH
+      const fallbackHeight = getDiffRowHeight()
+      const h = (top >= 0 && rawH <= 0) ? fallbackHeight : rawH
 
       // Skip rows that were pushed off-screen by repackFile (top = -99999px)
       if (top >= 0) {
@@ -315,6 +315,13 @@ export function shrinkWrappersToFit(): void {
       }
     }
   })
+}
+
+function getDiffRowHeight(): number {
+  const fontSize = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue('--font-size-sm')
+  )
+  return Math.max(20, fontSize + 8)
 }
 
 // ---------------------------------------------------------------------------

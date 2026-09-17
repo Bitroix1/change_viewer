@@ -42,6 +42,13 @@ export class FolderSelector extends React.Component<
         height: '100%',
         padding: '20px'
       }}>
+        <style>{`
+          .folder-selector-container .folder-selector-action-button {
+            height: max(var(--button-height), calc(var(--font-size) + 12px));
+            padding-top: 0;
+            padding-bottom: 0;
+          }
+        `}</style>
         <div style={{
           maxWidth: '600px',
           width: '100%',
@@ -64,12 +71,12 @@ export class FolderSelector extends React.Component<
                 placeholder="Path to diff folder (containing lhs/, rhs/, and JSON files)"
                 style={{ flex: 1, padding: '8px' }}
               />
-              <Button onClick={this.onSelectDiffFolder}>Browse...</Button>
+              <Button className="folder-selector-action-button" onClick={this.onSelectDiffFolder}>Browse...</Button>
             </div>
           </div>
           
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <Button onClick={this.onSubmit} disabled={!this.canCompare()}>
+            <Button className="folder-selector-action-button" onClick={this.onSubmit} disabled={!this.canCompare()}>
               Compare
             </Button>
           </div>

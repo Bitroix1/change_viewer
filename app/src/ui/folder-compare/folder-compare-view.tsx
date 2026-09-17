@@ -206,6 +206,11 @@ export class FolderCompareView extends React.Component<
           .resize-handle-v.active {
             background-color: var(--diff-selected-border-color);
           }
+          .folder-compare-change-folders {
+            height: max(var(--button-height), calc(var(--font-size) + 12px));
+            padding-top: 0;
+            padding-bottom: 0;
+          }
         `}</style>
         <div style={{ display: 'flex', height: '100%', overflow: 'hidden' }}>
           {/* Left Sidebar for Component Selection */}
@@ -435,7 +440,12 @@ export class FolderCompareView extends React.Component<
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: `${MIN_MIDDLE_PANEL_WIDTH}px` }}>
             <div className="folder-compare-header" style={{ padding: '10px', borderBottom: '1px solid var(--box-border-color)', backgroundColor: 'var(--box-background-color)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                <Button onClick={this.onChangeFolders}>Change Folders</Button>
+                <Button
+                  className="folder-compare-change-folders"
+                  onClick={this.onChangeFolders}
+                >
+                  Change Folders
+                </Button>
                 {this.state.fileChanges.length > 0 && (
                   <span style={{ fontSize: 'var(--font-size)', color: 'var(--text-secondary-color)' }}>
                     {this.state.fileChanges.length} changed {this.state.fileChanges.length === 1 ? 'file' : 'files'}
@@ -964,7 +974,7 @@ export class FolderCompareView extends React.Component<
           .folder-compare-view .hunk-expansion-handle {
             /* Override SCSS button styles so the handle and button are the
                same size and the entire area is clickable. */
-            height: 20px !important;
+            height: var(--diff-row-height, max(20px, calc(var(--font-size-sm) + 8px))) !important;
             box-sizing: border-box !important;
             padding: 0 !important;
             cursor: pointer;
@@ -978,8 +988,8 @@ export class FolderCompareView extends React.Component<
           /* Force hunk-info rows to exactly 20px so they match normal rows.
              z-index above hunk-handle (10) so the @@ header covers dividers. */
           .folder-compare-view .hunk-info.row {
-            height: 20px !important;
-            line-height: 20px !important;
+            height: var(--diff-row-height, max(20px, calc(var(--font-size-sm) + 8px))) !important;
+            line-height: var(--diff-row-height, max(20px, calc(var(--font-size-sm) + 8px))) !important;
             position: relative !important;
             z-index: 11 !important;
           }
@@ -1026,7 +1036,7 @@ export class FolderCompareView extends React.Component<
           .folder-compare-view .expanded-context-row .row {
             display: flex;
             flex-direction: row;
-            line-height: 20px;
+            line-height: var(--diff-row-height, max(20px, calc(var(--font-size-sm) + 8px)));
             height: 100%;
           }
           .folder-compare-view .expanded-context-row .before,
@@ -3581,7 +3591,10 @@ export class FolderCompareView extends React.Component<
 
       // Get a reference row height and line-number gutter width from siblings
       const siblings = Array.from(inner.children) as HTMLElement[]
-      let rowHeight = 20
+      const fontSize = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--font-size-sm')
+      )
+      let rowHeight = Math.max(20, fontSize + 8)
       let gutterWidth = ''
       for (const sib of siblings) {
         const h = parseInt(sib.style.height || '0', 10)
@@ -4087,7 +4100,10 @@ export class FolderCompareView extends React.Component<
       }
 
       // Get row dimensions from existing rows
-      let rowHeight = 20
+      const fontSize = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--font-size-sm')
+      )
+      let rowHeight = Math.max(20, fontSize + 8)
       let gutterWidth = ''
       for (const child of allChildren) {
         const h = parseInt(child.style.height || '0', 10)

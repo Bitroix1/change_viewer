@@ -1242,7 +1242,11 @@ export function applyComponentHighlightingToAll(
         const row = child as HTMLElement
         const top = parseInt(row.style.top || '0', 10)
         const rawH = parseInt(row.style.height || '0', 10)
-        const h = (top >= 0 && rawH <= 0) ? 20 : rawH
+        const fontSize = parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue('--font-size-sm')
+        )
+        const fallbackHeight = Math.max(20, fontSize + 8)
+        const h = (top >= 0 && rawH <= 0) ? fallbackHeight : rawH
         if (top >= 0) contentHeight = Math.max(contentHeight, top + h)
       })
       if (contentHeight > 0) {

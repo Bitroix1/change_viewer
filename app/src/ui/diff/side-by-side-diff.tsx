@@ -277,6 +277,7 @@ export class SideBySideDiff extends React.Component<
     this.initDiffSyntaxMode()
 
     window.addEventListener('keydown', this.onWindowKeyDown)
+    window.addEventListener('font-size-change', this.onFontSizeChange)
 
     // Listen for the custom event find-text (see app.tsx)
     // and trigger the search plugin if we see it.
@@ -414,6 +415,7 @@ export class SideBySideDiff extends React.Component<
 
   public componentWillUnmount() {
     window.removeEventListener('keydown', this.onWindowKeyDown)
+    window.removeEventListener('font-size-change', this.onFontSizeChange)
     document.removeEventListener('mouseup', this.onEndSelection)
     document.removeEventListener('find-text', this.showSearch)
     document.removeEventListener(
@@ -979,6 +981,11 @@ export class SideBySideDiff extends React.Component<
 
   private clearListRowsHeightCache = () => {
     listRowsHeightCache.clearAll()
+  }
+
+  private onFontSizeChange = () => {
+    this.clearListRowsHeightCache()
+    this.virtualListRef.current?.recomputeRowHeights(0)
   }
 
   private async initDiffSyntaxMode() {

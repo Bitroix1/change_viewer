@@ -125,6 +125,7 @@ export class App extends React.Component<IAppProps, IAppState> {
     root.style.setProperty('--font-size-xl', `${newSize + 20}px`)
     root.style.setProperty('--font-size-xxl', `${newSize + 30}px`)
     root.style.setProperty('--font-size-xs', `${Math.max(7, newSize - 3)}px`)
+    window.dispatchEvent(new Event('font-size-change'))
   }
 
   private onThemeToggle = () => {
